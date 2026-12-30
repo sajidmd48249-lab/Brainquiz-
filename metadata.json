@@ -1,0 +1,8 @@
+{
+  "name": "Remix BrainBox Quiz",
+  "description": "A modern dark-navy brain quiz game with 50 original questions across five categories, timed rounds, daily challenges, and local progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

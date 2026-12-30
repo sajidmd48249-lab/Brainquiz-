@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public gaming profile and progression metrics (no PII or email stored here).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "avatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "coins": { "type": "number" },
+        "totalQuizzes": { "type": "number" },
+        "totalCorrect": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "bestScore": { "type": "number" },
+        "bestCombo": { "type": "number" },
+        "currentStreak": { "type": "number" },
+        "bestStreak": { "type": "number" },
+        "lastDailyDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "lastLoginRewardDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "Bounded list of unlocked achievement badge IDs (max 30)."
+        },
+        "isBanned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatar",
+        "xp",
+        "level",
+        "coins",
+        "totalQuizzes",
+        "totalCorrect",
+        "totalQuestions",
+        "bestScore",
+        "bestCombo",
+        "currentStreak",
+        "bestStreak",
+        "lastDailyDate",
+        "lastLoginRewardDate",
+        "unlockedBadges",
+        "isBanned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAccountPrivate": {
+      "title": "UserAccountPrivate",
+      "description": "Isolated private PII record for a player (email address).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "soundEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "soundEnabled", "createdAt", "updatedAt"]
+    },
+    "QuizHistoryItem": {
+      "title": "QuizHistoryItem",
+      "description": "Single completed quiz session recorded under a player's history subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Classic", "Time Attack", "Survival", "Daily Challenge", "Practice", "Multiplayer"]
+        },
+        "category": { "type": "string", "maxLength": 50 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard", "Expert", "Mixed"]
+        },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "timeTakenSec": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "coinsEarned": { "type": "number" },
+        "maxCombo": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "mode",
+        "category",
+        "difficulty",
+        "score",
+        "correctCount",
+        "wrongCount",
+        "accuracy",
+        "timeTakenSec",
+        "xpEarned",
+        "coinsEarned",
+        "maxCombo",
+        "createdAt"
+      ]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Trusted marker document granting admin privileges to a verified UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Quiz category metadata managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "accent": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "icon", "accent", "isActive", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple-choice question with 4 options, difficulty, explanation, and optional HTTPS image URL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard", "Expert"]
+        },
+        "prompt": { "type": "string", "minLength": 5, "maxLength": 320 },
+        "options": { "type": "array", "description": "Exactly 4 answer strings." },
+        "correctIndex": { "type": "number" },
+        "explanation": { "type": "string", "minLength": 5, "maxLength": 420 },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://.+)$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "category",
+        "difficulty",
+        "prompt",
+        "options",
+        "correctIndex",
+        "explanation",
+        "imageUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public real-player quiz score entry used for daily, weekly, and all-time rankings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatar": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "mode": {
+          "type": "string",
+          "enum": ["Classic", "Time Attack", "Survival", "Daily Challenge", "Practice", "Multiplayer"]
+        },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "score": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "dayKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekKey": { "type": "string", "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatar",
+        "mode",
+        "category",
+        "score",
+        "accuracy",
+        "dayKey",
+        "weekKey",
+        "createdAt"
+      ]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Live multiplayer trivia room synced via Firestore listeners.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 16, "pattern": "^[A-Z0-9]{4,12}$" },
+        "hostUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard", "Expert", "Mixed"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"]
+        },
+        "questionIds": { "type": "array", "description": "Bounded list of question IDs (1..15)." },
+        "currentIndex": { "type": "number" },
+        "playerCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "hostUid",
+        "category",
+        "difficulty",
+        "status",
+        "questionIds",
+        "currentIndex",
+        "playerCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Participant state inside a live multiplayer room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatar": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "answeredIndex": { "type": "number" },
+        "isReady": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatar",
+        "score",
+        "correctCount",
+        "answeredIndex",
+        "isReady",
+        "updatedAt"
+      ]
+    },
+    "PromptSubmission": {
+      "title": "PromptSubmission",
+      "description": "Player-submitted quiz question prompt or game feedback sent to admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "promptText": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "senderName", "category", "promptText", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player progression stats and public game identity (no PII)."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserAccountPrivate" },
+      "description": "Isolated private account details including email address."
+    },
+    "/users/{uid}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/QuizHistoryItem" },
+      "description": "Per-player completed quiz history."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Trusted registry of admin UIDs."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable quiz categories managed exclusively by admins."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Publicly readable MCQ question bank managed exclusively by admins."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Real player leaderboard scores segmented by dayKey and weekKey."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Live multiplayer trivia rooms coordinated via host and Firestore listeners."
+    },
+    "/rooms/{roomId}/players/{uid}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Live participant states inside each multiplayer room."
+    },
+    "/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/PromptSubmission" },
+      "description": "Player-submitted question prompts and suggestions reviewed by admins."
+    }
+  }
+}
